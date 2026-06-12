@@ -1,0 +1,21 @@
+Asunto: Propuesta de práctica profesional — Demo RedCowork Smart IA
+
+Estimados/as:
+
+Junto con saludar, comparto una propuesta de proyecto para desarrollar durante mi práctica profesional de Ingeniería en Informática en RedCowork.
+
+El proyecto se denomina “RedCowork Smart IA” y consiste en una plataforma para apoyar la gestión del cowork mediante un CRM de oportunidades, reservas de espacios, control de visitas, administración de eventos, métricas operativas y un asistente de atención demostrativo.
+
+Preparé un MVP funcional publicado en GitHub Pages, que permite crear, editar, actualizar y eliminar registros directamente desde el navegador. Esta primera versión busca validar el diseño y los flujos principales antes de implementar una segunda etapa con backend, Azure SQL, autenticación, APIs e inteligencia artificial real.
+
+Enlace de la demostración:
+[PEGAR AQUÍ LA URL DE GITHUB PAGES]
+
+Repositorio del proyecto:
+[PEGAR AQUÍ LA URL DEL REPOSITORIO]
+
+Me gustaría presentar el prototipo y levantar los requerimientos reales de RedCowork para definir el alcance de la práctica, los módulos prioritarios y el plan de implementación.
+
+Saludos cordiales,
+Constanza Berríos
+Estudiante de Ingeniería en Informática

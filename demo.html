@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1f33" />
+  <title>Demo funcional | RedCowork Smart IA</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand app-brand" href="index.html">
+        <img src="assets/logo.svg" alt="" width="36" height="36" />
+        <span>RedCowork <strong>Smart IA</strong></span>
+      </a>
+      <nav class="side-nav" aria-label="Módulos del sistema">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="leads"><span>◇</span> CRM</button>
+        <button class="nav-item" data-view="reservations"><span>▦</span> Reservas</button>
+        <button class="nav-item" data-view="visitors"><span>⌁</span> Visitas</button>
+        <button class="nav-item" data-view="events"><span>✦</span> Eventos</button>
+        <button class="nav-item" data-view="assistant"><span>✺</span> Asistente IA</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Datos del demo</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <div><strong>Modo demostración</strong><small>Base local del navegador</small></div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar">
+        <button class="icon-button mobile-sidebar" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow" id="viewEyebrow">Resumen operativo</p>
+          <h1 id="viewTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-badge">Demo funcional</span>
+          <button class="avatar" title="Administrador demo">CB</button>
+        </div>
+      </header>
+
+      <section class="app-view active" id="view-dashboard">
+        <div class="metric-grid">
+          <article class="metric-card"><span>Prospectos</span><strong id="metricLeads">0</strong><small id="metricLeadsDetail">0 nuevos</small></article>
+          <article class="metric-card"><span>Reservas activas</span><strong id="metricReservations">0</strong><small>Próximas y confirmadas</small></article>
+          <article class="metric-card"><span>Personas dentro</span><strong id="metricVisitors">0</strong><small>Check-in vigente</small></article>
+          <article class="metric-card"><span>Eventos publicados</span><strong id="metricEvents">0</strong><small>Actividades disponibles</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel panel-wide">
+            <div class="panel-header"><div><h2>Actividad reciente</h2><p>Últimos movimientos registrados en el sistema</p></div></div>
+            <div id="recentActivity" class="activity-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><h2>Embudo comercial</h2><p>Estado de oportunidades</p></div></div>
+            <div id="funnelChart" class="bar-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-header"><div><h2>Próximas reservas</h2><p>Agenda inmediata</p></div></div>
+            <div id="upcomingReservations" class="compact-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="app-view" id="view-leads">
+        <div class="view-toolbar">
+          <div class="search-box"><span>⌕</span><input type="search" id="leadSearch" placeholder="Buscar por nombre, empresa o interés" /></div>
+          <button class="btn" data-open-modal="leadModal">+ Nuevo prospecto</button>
+        </div>
+        <article class="panel table-panel">
+          <div class="table-wrap"><table><thead><tr><th>Contacto</th><th>Empresa</th><th>Interés</th><th>Estado</th><th>Origen</th><th>Acciones</th></tr></thead><tbody id="leadsTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="app-view" id="view-reservations">
+        <div class="view-toolbar">
+          <div class="filter-chips" id="reservationFilters"><button class="chip active" data-filter="all">Todas</button><button class="chip" data-filter="confirmed">Confirmadas</button><button class="chip" data-filter="pending">Pendientes</button><button class="chip" data-filter="cancelled">Canceladas</button></div>
+          <button class="btn" data-open-modal="reservationModal">+ Nueva reserva</button>
+        </div>
+        <div id="reservationCards" class="record-grid"></div>
+      </section>
+
+      <section class="app-view" id="view-visitors">
+        <div class="view-toolbar">
+          <div class="mini-summary"><strong id="insideCount">0</strong><span>personas actualmente dentro</span></div>
+          <button class="btn" data-open-modal="visitorModal">+ Registrar visita</button>
+        </div>
+        <article class="panel table-panel">
+          <div class="table-wrap"><table><thead><tr><th>Visitante</th><th>Empresa</th><th>Anfitrión</th><th>Motivo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="visitorsTable"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="app-view" id="view-events">
+        <div class="view-toolbar">
+          <p class="muted">Administra talleres, cursos y actividades de networking.</p>
+          <button class="btn" data-open-modal="eventModal">+ Crear evento</button>
+        </div>
+        <div id="eventCards" class="record-grid"></div>
+      </section>
+
+      <section class="app-view" id="view-assistant">
+        <div class="assistant-layout">
+          <article class="panel assistant-info">
+            <p class="eyebrow">Simulación del MVP</p>
+            <h2>Asistente RedCowork</h2>
+            <p>Esta versión responde mediante reglas locales, sin consumir una API. En la fase avanzada se conecta con Azure OpenAI, OpenAI o Claude.</p>
+            <div class="suggestion-list">
+              <button data-chat-prompt="¿Qué planes tienen disponibles?">Consultar planes</button>
+              <button data-chat-prompt="Quiero reservar una sala">Reservar una sala</button>
+              <button data-chat-prompt="Quiero visitar el cowork">Agendar visita</button>
+              <button data-chat-prompt="¿Qué eventos vienen pronto?">Próximos eventos</button>
+            </div>
+          </article>
+          <article class="panel chat-panel">
+            <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+            <form id="chatForm" class="chat-form"><input id="chatInput" autocomplete="off" placeholder="Escribe una consulta…" required /><button class="btn" type="submit">Enviar</button></form>
+          </article>
+        </div>
+      </section>
+
+      <section class="app-view" id="view-settings">
+        <div class="settings-grid">
+          <article class="panel">
+            <h2>Exportar información</h2>
+            <p>Descarga todos los registros del demo en un archivo JSON.</p>
+            <button class="btn btn-secondary" id="exportData">Descargar respaldo</button>
+          </article>
+          <article class="panel">
+            <h2>Restablecer datos</h2>
+            <p>Elimina los cambios y carga nuevamente los registros de ejemplo.</p>
+            <button class="btn btn-danger" id="resetData">Restablecer demo</button>
+          </article>
+          <article class="panel">
+            <h2>Limitaciones actuales</h2>
+            <ul class="clean-list"><li>Los datos se guardan en localStorage.</li><li>No existe autenticación real.</li><li>El asistente usa respuestas locales.</li><li>Pagos, biometría y WhatsApp quedan para Azure.</li></ul>
+          </article>
+          <article class="panel">
+            <h2>Siguiente fase</h2>
+            <ul class="clean-list"><li>Azure SQL Database.</li><li>API backend protegida.</li><li>Inicio de sesión y roles.</li><li>IA real y automatizaciones.</li></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="leadModal" class="modal"><form method="dialog" class="modal-card" id="leadForm"><div class="modal-header"><div><p class="eyebrow">CRM</p><h2 id="leadModalTitle">Nuevo prospecto</h2></div><button type="button" class="icon-button" aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div><input type="hidden" id="leadId" /><div class="form-grid"><label>Nombre completo<input id="leadName" required /></label><label>Empresa<input id="leadCompany" required /></label><label>Correo<input id="leadEmail" type="email" required /></label><label>Teléfono<input id="leadPhone" required /></label><label>Interés<select id="leadInterest" required><option value="Sala de reuniones">Sala de reuniones</option><option value="Oficina privada">Oficina privada</option><option value="Escritorio flexible">Escritorio flexible</option><option value="Evento o capacitación">Evento o capacitación</option></select></label><label>Estado<select id="leadStatus"><option value="new">Nuevo</option><option value="contacted">Contactado</option><option value="qualified">Calificado</option><option value="won">Cerrado</option></select></label><label>Origen<select id="leadSource"><option>Web</option><option>WhatsApp</option><option>Referido</option><option>Evento</option></select></label><label class="full">Notas<textarea id="leadNotes" rows="3"></textarea></label></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button><button type="submit" class="btn" value="default">Guardar</button></div></form></dialog>
+
+  <dialog id="reservationModal" class="modal"><form method="dialog" class="modal-card" id="reservationForm"><div class="modal-header"><div><p class="eyebrow">Agenda</p><h2 id="reservationModalTitle">Nueva reserva</h2></div><button type="button" class="icon-button" aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div><input type="hidden" id="reservationId" /><div class="form-grid"><label>Cliente<input id="reservationClient" required /></label><label>Espacio<select id="reservationSpace"><option>Sala Andes</option><option>Sala Pacífico</option><option>Oficina 4 personas</option><option>Escritorio flexible</option></select></label><label>Fecha<input id="reservationDate" type="date" required /></label><label>Hora inicio<input id="reservationStart" type="time" required /></label><label>Hora término<input id="reservationEnd" type="time" required /></label><label>Estado<select id="reservationStatus"><option value="confirmed">Confirmada</option><option value="pending">Pendiente</option><option value="cancelled">Cancelada</option></select></label><label class="full">Notas<textarea id="reservationNotes" rows="3"></textarea></label></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button><button type="submit" class="btn" value="default">Guardar</button></div></form></dialog>
+
+  <dialog id="visitorModal" class="modal"><form method="dialog" class="modal-card" id="visitorForm"><div class="modal-header"><div><p class="eyebrow">Seguridad</p><h2 id="visitorModalTitle">Registrar visita</h2></div><button type="button" class="icon-button" aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div><input type="hidden" id="visitorId" /><div class="form-grid"><label>Nombre completo<input id="visitorName" required /></label><label>Empresa<input id="visitorCompany" required /></label><label>Anfitrión<input id="visitorHost" required /></label><label>Motivo<input id="visitorReason" required /></label><label>Estado<select id="visitorStatus"><option value="inside">Dentro</option><option value="outside">Finalizada</option><option value="expected">Esperada</option></select></label><label>Hora de ingreso<input id="visitorTime" type="time" required /></label></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button><button type="submit" class="btn" value="default">Guardar</button></div></form></dialog>
+
+  <dialog id="eventModal" class="modal"><form method="dialog" class="modal-card" id="eventForm"><div class="modal-header"><div><p class="eyebrow">Comunidad</p><h2 id="eventModalTitle">Crear evento</h2></div><button type="button" class="icon-button" aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div><input type="hidden" id="eventId" /><div class="form-grid"><label>Nombre del evento<input id="eventTitle" required /></label><label>Tipo<select id="eventType"><option>Taller</option><option>Networking</option><option>Charla</option><option>Curso</option></select></label><label>Fecha<input id="eventDate" type="date" required /></label><label>Hora<input id="eventTime" type="time" required /></label><label>Cupos<input id="eventCapacity" type="number" min="1" required /></label><label>Inscritos<input id="eventRegistered" type="number" min="0" required /></label><label class="full">Descripción<textarea id="eventDescription" rows="3" required></textarea></label></div><div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button><button type="submit" class="btn" value="default">Guardar</button></div></form></dialog>
+
+  <dialog id="passModal" class="modal"><div class="modal-card pass-card"><div class="modal-header"><div><p class="eyebrow">Pase digital demo</p><h2 id="passName">Visitante</h2></div><button class="icon-button" onclick="document.getElementById('passModal').close()" aria-label="Cerrar">×</button></div><div class="fake-qr" id="fakeQr" aria-label="Código de acceso demostrativo"></div><p id="passDetails"></p><small>Este código es visual y no sustituye un sistema de control de acceso productivo.</small></div></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
